@@ -10,7 +10,7 @@ Estudo de Ciência de Dados sobre os registros de trânsito de **Bauru/SP** no I
 
 **Análise passo a passo, com código e resultados:** [análise estatística e modelo](https://github.com/douglasagalbiatti/projeto-transito-bauru/blob/artefatos/output/notebooks/03-analise-bauru.ipynb) · [mapas](https://github.com/douglasagalbiatti/projeto-transito-bauru/blob/artefatos/output/notebooks/04-visualizacoes.ipynb)
 
-Os números abaixo usam os dados de 13/01/2015 a 30/09/2026. O [relatório técnico](output/relatorios/relatorio_final_bauru.md) traz a análise completa. As correções ao estudo de 30/09/2026 estão na [errata](output/relatorios/ERRATA.md).
+Os números abaixo usam os dados de 13/01/2015 a 31/10/2026. O [relatório técnico](output/relatorios/relatorio_final_bauru.md) traz a análise completa. As correções ao estudo de 30/09/2026 estão na [errata](output/relatorios/ERRATA.md).
 
 > **Atualização automática:** este README, o relatório, os gráficos, o mapa e os notebooks executados são gerados de novo quando chegam dados mensais. Os arquivos pesados ficam na branch [`artefatos`](https://github.com/douglasagalbiatti/projeto-transito-bauru/tree/artefatos), que guarda apenas a versão mais recente. O `relatorio_bauru.pdf` é um registro histórico e mantém o texto de 30/09/2026.
 
@@ -18,17 +18,17 @@ Os números abaixo usam os dados de 13/01/2015 a 30/09/2026. O [relatório técn
 
 ## 📌 Principais resultados
 
-- **Base:** 19.056 registros (`cod_ibge == 3506003`), dos quais 7.645 são notificações (40,1%). Há 496 óbitos, 1.147 feridos graves e 10.745 feridos leves.
-- **Dados de vítimas:** 43,5% dos registros não informam vítimas, o que não significa que ninguém se feriu.
-- **Letalidade:** atropelamentos têm 11,63% de sinistros com óbito, choques 5,83% e colisões 1,45%. A diferença entre choque e colisão é urbana: 5,9 vezes nas vias urbanas e 0,9 nas rodovias.
-- **Vias:** as vias urbanas têm 53% dos óbitos, e estradas e rodovias, 40%. A letalidade por sinistro é maior nas rodovias (6,5%, contra 1,9%). SP-300, SP-225 e SP-294 somam 35% dos óbitos.
-- **Dias:** a média é de 6,70 registros/dia em dias úteis e 6,63 em fins de semana (p = 0,634). Isso não prova igualdade, e sexta (7,75) e sábado (7,35) ficam acima dos demais dias.
-- **Modais:** entre registros com modal informado, há automóvel em 72,4% e motocicleta em 64,3%. A base não liga cada vítima ao seu veículo nem traz frota, então não mede o risco de cada modal.
-- **Modelo (regressão logística):** a acurácia de 87,5% é praticamente a de sempre prever a classe mais comum (87,2%), com ROC-AUC de 0,696. O modelo é exploratório e não prevê acidentes.
+- **Base:** 19.166 registros (`cod_ibge == 3506003`), dos quais 7.653 são notificações (39,9%). Há 496 óbitos, 1.156 feridos graves e 10.847 feridos leves.
+- **Dados de vítimas:** 43,4% dos registros não informam vítimas, o que não significa que ninguém se feriu.
+- **Letalidade:** atropelamentos têm 11,52% de sinistros com óbito, choques 5,78% e colisões 1,44%. A diferença entre choque e colisão é urbana: 6,0 vezes nas vias urbanas e 0,9 nas rodovias.
+- **Vias:** as vias urbanas têm 53% dos óbitos, e estradas e rodovias, 40%. A letalidade por sinistro é maior nas rodovias (6,5%, contra 1,8%). SP-300, SP-225 e SP-294 somam 35% dos óbitos.
+- **Dias:** a média é de 6,66 registros/dia em dias úteis e 6,59 em fins de semana (p = 0,633). Isso não prova igualdade, e sexta (7,70) e sábado (7,30) ficam acima dos demais dias.
+- **Modais:** entre registros com modal informado, há automóvel em 72,3% e motocicleta em 64,3%. A base não liga cada vítima ao seu veículo nem traz frota, então não mede o risco de cada modal.
+- **Modelo (regressão logística):** a acurácia de 87,3% é praticamente a de sempre prever a classe mais comum (87,2%), com ROC-AUC de 0,693. O modelo é exploratório e não prevê acidentes.
 
 ### Comparabilidade
 
-De 2015 a 2018, só há sinistros fatais. A partir de 2019, entram sinistros não fatais e notificações, que vão de 11,8% a 60,1% dos registros por ano. Por isso, o total anual não mede tendência. Letalidade, perfis de gravidade e modelo usam a **base comparável**: sinistros de 2019 em diante, sem notificações.
+De 2015 a 2018, só há sinistros fatais. A partir de 2019, entram sinistros não fatais e notificações, que vão de 11,4% a 60,1% dos registros por ano. Por isso, o total anual não mede tendência. Letalidade, perfis de gravidade e modelo usam a **base comparável**: sinistros de 2019 em diante, sem notificações.
 
 ### Limitações
 
